@@ -28,9 +28,11 @@
     </div>
 
     <div class="hero-imagen">
+
       <img
         src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&auto=format&fit=crop&q=80"
         alt="Educación tecnológica">
+
     </div>
 
   </section>
@@ -40,32 +42,47 @@
   <section class="indicadores">
 
     <div class="indicador">
+
       <div class="indicador-icono">📚</div>
+
       <div>
         <h2>{{ cursos.length }}</h2>
-        <p>Cursos en el catálogo</p>
+        <p>Total de cursos</p>
       </div>
+
     </div>
 
     <div class="indicador">
+
       <div class="indicador-icono">👥</div>
+
       <div>
         <h2>{{ totalCupos }}</h2>
         <p>Cupos disponibles</p>
       </div>
+
     </div>
 
     <div class="indicador">
+
       <div class="indicador-icono">🎓</div>
+
       <div>
-        <h2>{{ cursos.length }}</h2>
+        <h2>{{ totalDocentes }}</h2>
         <p>Docentes</p>
       </div>
+
     </div>
 
   </section>
 
-  <!-- Listado de cursos -->
+  <!-- Formulario para agregar cursos -->
+
+  <app-formulario-curso
+    (cursoAgregado)="agregarCurso($event)">
+  </app-formulario-curso>
+
+  <!-- Catálogo de cursos -->
 
   <section id="cursos" class="seccion-cursos">
 
@@ -80,6 +97,10 @@
         a construir tu futuro.
       </p>
 
+      <div class="total-cursos">
+        Total de cursos: {{ cursos.length }}
+      </div>
+
     </div>
 
     <div class="lista-cursos">
@@ -87,8 +108,24 @@
       @for (curso of cursos; track curso.id) {
 
         <app-tarjeta-curso
-          [curso]="curso">
+          [curso]="curso"
+          (cursoEliminado)="eliminarCurso($event)">
         </app-tarjeta-curso>
+
+      } @empty {
+
+        <div class="lista-vacia">
+
+          <div class="icono-vacio">📚</div>
+
+          <h2>No hay cursos registrados</h2>
+
+          <p>
+            Actualmente no existen cursos en el catálogo.
+            Utiliza el formulario para agregar uno nuevo.
+          </p>
+
+        </div>
 
       }
 
@@ -97,5 +134,6 @@
   </section>
 
 </div>
+
 
 

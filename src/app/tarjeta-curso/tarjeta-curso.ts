@@ -1,5 +1,5 @@
 
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { Curso } from '../curso';
 
 @Component({
@@ -13,6 +13,8 @@ export class TarjetaCurso {
 
   @Input() curso!: Curso;
 
+  @Output() cursoEliminado = new EventEmitter<number>();
+
   inscribirse(): void {
 
     if (this.curso.cupos > 0) {
@@ -20,6 +22,14 @@ export class TarjetaCurso {
     }
 
   }
+
+  eliminar(): void {
+
+    this.cursoEliminado.emit(this.curso.id);
+
+  }
 }
+
+
 
 

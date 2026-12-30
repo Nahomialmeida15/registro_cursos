@@ -1,16 +1,19 @@
 
 import { Component } from '@angular/core';
 import { TarjetaCurso } from '../tarjeta-curso/tarjeta-curso';
+import { FormularioCurso } from '../formulario-curso/formulario-curso';
 import { Curso } from '../curso';
 
 @Component({
   selector: 'app-lista-cursos',
   standalone: true,
-  imports: [TarjetaCurso],
+  imports: [TarjetaCurso, FormularioCurso],
   templateUrl: './lista-cursos.html',
   styleUrl: './lista-cursos.css'
 })
 export class ListaCursos {
+
+  siguienteId: number = 7;
 
   cursos: Curso[] = [
     {
@@ -69,7 +72,25 @@ export class ListaCursos {
     }
   ];
 
+  agregarCurso(nuevoCurso: Curso): void {
+
+    nuevoCurso.id = this.siguienteId;
+
+    this.cursos.push(nuevoCurso);
+
+    this.siguienteId++;
+  }
+
+  eliminarCurso(id: number): void {
+
+    this.cursos = this.cursos.filter(
+      curso => curso.id !== id
+    );
+
+  }
+
   get totalCupos(): number {
+
     let total = 0;
 
     for (let curso of this.cursos) {
@@ -77,6 +98,14 @@ export class ListaCursos {
     }
 
     return total;
+  }
+
+  get totalDocentes(): number {
+
+    return new Set(
+      this.cursos.map(curso => curso.docente)
+    ).size;
+
   }
 }
 

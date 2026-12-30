@@ -179,3 +179,24 @@ button:disabled {
   cursor: not-allowed;
 }
 
+/* Botón eliminar */
+
+.boton-eliminar {
+  background: white;
+  color: #c04b55;
+  border: 1px solid #e9b9bf;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.boton-eliminar:hover:not(:disabled) {
+  background: #fff0f1;
+  color: #a8323d;
+  border-color: #c04b55;
+}
+
+.boton-eliminar svg {
+  flex-shrink: 0;
+}
+
+

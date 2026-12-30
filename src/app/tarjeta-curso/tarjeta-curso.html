@@ -14,7 +14,7 @@
   <div class="informacion">
 
     <span class="codigo">
-      CURSO 0{{ curso.id }}
+      CURSO {{ curso.id }}
     </span>
 
     <h2>{{ curso.nombre }}</h2>
@@ -53,10 +53,38 @@
       }
 
       <button
+        type="button"
         (click)="inscribirse()"
         [disabled]="curso.cupos === 0">
 
         Inscribirse <span>→</span>
+
+      </button>
+
+      <button
+        type="button"
+        class="boton-eliminar"
+        (click)="eliminar()">
+
+        <svg
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round">
+
+          <path d="M3 6h18"></path>
+          <path d="M8 6V4h8v2"></path>
+          <path d="M19 6l-1 14H6L5 6"></path>
+          <path d="M10 10v6"></path>
+          <path d="M14 10v6"></path>
+
+        </svg>
+
+        Eliminar curso
 
       </button>
 

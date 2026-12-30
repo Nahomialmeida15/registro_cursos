@@ -1,0 +1,92 @@
+
+<section class="formulario-contenedor">
+
+  <div class="titulo-formulario">
+
+    <span>GESTIÓN ACADÉMICA</span>
+
+    <h2>Registrar nuevo curso</h2>
+
+    <p>
+      Completa la información para agregar
+      un nuevo curso a nuestro catálogo.
+    </p>
+
+  </div>
+
+  <form (ngSubmit)="guardar()">
+
+    <div class="campos">
+
+      <div class="campo">
+
+        <label for="nombre">Nombre del curso</label>
+
+        <input
+          id="nombre"
+          type="text"
+          name="nombre"
+          [(ngModel)]="nombre"
+          placeholder="Ej. Programación avanzada"
+          required>
+
+      </div>
+
+      <div class="campo">
+
+        <label for="docente">Nombre del docente</label>
+
+        <input
+          id="docente"
+          type="text"
+          name="docente"
+          [(ngModel)]="docente"
+          placeholder="Ej. Ing. Ana López"
+          required>
+
+      </div>
+
+      <div class="campo">
+
+        <label for="cupos">Cupos disponibles</label>
+
+        <input
+          id="cupos"
+          type="number"
+          name="cupos"
+          [(ngModel)]="cupos"
+          placeholder="Ej. 15"
+          min="1"
+          step="1"
+          required>
+
+      </div>
+
+    </div>
+
+    @if (cupos !== null && cupos < 1) {
+
+      <p class="mensaje-error">
+        Los cupos deben ser mayores o iguales a 1.
+      </p>
+
+    }
+
+    <div class="acciones-formulario">
+
+      <p>Todos los campos son obligatorios.</p>
+
+      <button
+        type="submit"
+        [disabled]="!formularioValido()">
+
+        + Agregar curso
+
+      </button>
+
+    </div>
+
+  </form>
+
+</section>
+

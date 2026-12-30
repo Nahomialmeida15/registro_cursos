@@ -210,3 +210,54 @@
   }
 }
 
+/* Total de cursos */
+
+.total-cursos {
+  display: inline-block;
+  background: #eee8ff;
+  color: #6844c5;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+/* Lista vacía */
+
+.lista-vacia {
+  grid-column: 1 / -1;
+  background: white;
+  border: 2px dashed #ddd3ef;
+  border-radius: 16px;
+  padding: 60px 25px;
+  text-align: center;
+}
+
+.icono-vacio {
+  width: 85px;
+  height: 85px;
+  background: #eee8ff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  margin: 0 auto 20px;
+}
+
+.lista-vacia h2 {
+  color: #29204f;
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.lista-vacia p {
+  color: #77738b;
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 450px;
+  margin: auto;
+}
+
+
