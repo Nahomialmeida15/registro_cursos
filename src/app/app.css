@@ -1,0 +1,157 @@
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Encabezado */
+
+header {
+  background: white;
+  border-bottom: 1px solid #e9e6f0;
+}
+
+.encabezado {
+  max-width: 1200px;
+  margin: auto;
+  padding: 18px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  background: #6844c5;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+}
+
+.marca h2 {
+  color: #25213a;
+  font-size: 27px;
+  letter-spacing: -1px;
+  margin: 0;
+}
+
+.marca h2 span {
+  color: #7954d3;
+}
+
+.marca p {
+  font-size: 11px;
+  color: #77738b;
+  margin: 2px 0 0;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+nav a {
+  color: #454052;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #7954d3;
+}
+
+main {
+  flex: 1;
+}
+
+/* Footer */
+
+footer {
+  background: #29204f;
+  color: white;
+  margin-top: 50px;
+}
+
+.footer-contenido {
+  max-width: 1200px;
+  margin: auto;
+  padding: 40px 30px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.7fr 1fr;
+  gap: 30px;
+}
+
+.footer-marca h2 {
+  font-size: 25px;
+  margin: 0 0 15px;
+}
+
+footer h3 {
+  font-size: 15px;
+  margin: 0 0 15px;
+}
+
+footer p,
+footer a {
+  color: #c4b8de;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.footer-enlaces a {
+  display: block;
+  text-decoration: none;
+  margin-bottom: 6px;
+}
+
+.footer-enlaces a:hover {
+  color: white;
+}
+
+.footer-final {
+  border-top: 1px solid #51436e;
+  text-align: center;
+  color: #c4b8de;
+  padding: 20px;
+  font-size: 12px;
+}
+
+/* Diseño adaptable */
+
+@media (max-width: 600px) {
+
+  .encabezado {
+    padding: 15px 18px;
+    flex-wrap: wrap;
+  }
+
+  nav {
+    gap: 20px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .footer-contenido {
+    grid-template-columns: 1fr;
+    padding: 30px 22px;
+    gap: 25px;
+  }
+}
+

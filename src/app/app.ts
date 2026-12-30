@@ -1,11 +1,16 @@
-import { Component, signal } from '@angular/core';
+
+import { Component } from '@angular/core';
+import { ListaCursos } from './lista-cursos/lista-cursos';
 
 @Component({
-  imports: [],
   selector: 'app-root',
-  styleUrl: './app.css',
+  standalone: true,
+  imports: [ListaCursos],
   templateUrl: './app.html',
+  styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('registro-cursos');
+
 }
+
+

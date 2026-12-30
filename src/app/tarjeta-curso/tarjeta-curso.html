@@ -1,0 +1,69 @@
+
+<article class="tarjeta">
+
+  <div class="imagen-curso">
+
+    <img [src]="curso.imagen" [alt]="curso.nombre">
+
+    <span class="categoria">
+      {{ curso.categoria }}
+    </span>
+
+  </div>
+
+  <div class="informacion">
+
+    <span class="codigo">
+      CURSO 0{{ curso.id }}
+    </span>
+
+    <h2>{{ curso.nombre }}</h2>
+
+    <p class="descripcion">
+      {{ curso.descripcion }}
+    </p>
+
+    <div class="docente">
+
+      <div class="avatar">👤</div>
+
+      <div>
+        <span>Docente</span>
+        <p>{{ curso.docente }}</p>
+      </div>
+
+    </div>
+
+    <div class="inscripcion">
+
+      @if (curso.cupos === 0) {
+
+        <div class="estado sin-cupos">
+          <span class="punto"></span>
+          Sin cupos
+        </div>
+
+      } @else {
+
+        <div class="estado disponibles">
+          <span class="punto"></span>
+          {{ curso.cupos }} cupos disponibles
+        </div>
+
+      }
+
+      <button
+        (click)="inscribirse()"
+        [disabled]="curso.cupos === 0">
+
+        Inscribirse <span>→</span>
+
+      </button>
+
+    </div>
+
+  </div>
+
+</article>
+
+

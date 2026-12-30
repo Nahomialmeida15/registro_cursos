@@ -1,0 +1,101 @@
+
+<div class="contenedor">
+
+  <!-- Banner principal -->
+
+  <section class="hero">
+
+    <div class="hero-contenido">
+
+      <span class="etiqueta">
+        TU FUTURO COMIENZA AQUÍ
+      </span>
+
+      <h1>
+        Aprende hoy.<br>
+        Transforma tu mañana.
+      </h1>
+
+      <p>
+        Desarrolla nuevas habilidades, descubre tu potencial
+        y prepárate para los desafíos del mundo tecnológico.
+      </p>
+
+      <a href="#cursos" class="boton-explorar">
+        Explorar nuestros cursos →
+      </a>
+
+    </div>
+
+    <div class="hero-imagen">
+      <img
+        src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&auto=format&fit=crop&q=80"
+        alt="Educación tecnológica">
+    </div>
+
+  </section>
+
+  <!-- Indicadores -->
+
+  <section class="indicadores">
+
+    <div class="indicador">
+      <div class="indicador-icono">📚</div>
+      <div>
+        <h2>{{ cursos.length }}</h2>
+        <p>Cursos en el catálogo</p>
+      </div>
+    </div>
+
+    <div class="indicador">
+      <div class="indicador-icono">👥</div>
+      <div>
+        <h2>{{ totalCupos }}</h2>
+        <p>Cupos disponibles</p>
+      </div>
+    </div>
+
+    <div class="indicador">
+      <div class="indicador-icono">🎓</div>
+      <div>
+        <h2>{{ cursos.length }}</h2>
+        <p>Docentes</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Listado de cursos -->
+
+  <section id="cursos" class="seccion-cursos">
+
+    <div class="titulo-seccion">
+
+      <span>NUESTRO CATÁLOGO</span>
+
+      <h2>Explora nuestros cursos</h2>
+
+      <p>
+        Elige tu próximo desafío académico y comienza
+        a construir tu futuro.
+      </p>
+
+    </div>
+
+    <div class="lista-cursos">
+
+      @for (curso of cursos; track curso.id) {
+
+        <app-tarjeta-curso
+          [curso]="curso">
+        </app-tarjeta-curso>
+
+      }
+
+    </div>
+
+  </section>
+
+</div>
+
+
